@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Trading Ops & Audit",
+      "description": "Discipline, statistical integrity, claim audits, data integrity, backtesting, exchange API reference.",
+      "skills": ["trading-discipline", "statistical-integrity-audit", "strategy-claim-audit", "market-data-integrity", "cpvc-backtesting", "binance-api"]
+    },
+    {
+      "title": "Probability & Decision KBs",
+      "description": "Primary-source knowledge bases: Bernoulli 1713, Montmort 1713, von Neumann & Morgenstern, axiomatic set theory.",
+      "skills": ["bernoulli-ars-conjectandi", "montmort-jeux-de-hazard", "vonneumann-tgeb", "axiomatic-thinking"]
+    },
+    {
+      "title": "Formal Math Study",
+      "description": "Workflows for studying Lean proof repos and complexity-theory preprints.",
+      "skills": ["math-lean-study", "eth-subexp-sat"]
+    }
+  ]
+}
