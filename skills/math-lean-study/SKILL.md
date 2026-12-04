@@ -43,7 +43,7 @@ The historical recipe (kept for a capable machine):
 
 ## Pinned references (snapshot @ clone SHA 7ef5c0cc, 2026-10-28)
 - `references/eth-paper-2026-10-25.pdf` — the ETH paper exactly as studied (repo PDFs can change/withdraw; trust this copy).
-- `references/challenge-SubexponentialSAT.{lean,json}` + `references/solution-{Main,SubexpMainTheorem}.lean` — the full audit pattern as a worked example: sorry'd challenge → comparator spec (permitted axioms) → sorry-free solution assembly.
+- The reference audit pack: `challenge-SubexponentialSAT` (Lean + JSON) and `solution-Main.lean` + `solution-SubexpMainTheorem.lean` — the full audit pattern as a worked example: sorry'd challenge → comparator spec (permitted axioms) → sorry-free solution assembly.
 
 ## Findings log
 - 2026-10-28 ETH paper (Oct 25 2026): claim = deterministic exact #k-SAT counter, poly space, 2^(n/(log n)^0.5+o(1)). Lean certifies the weaker `n(log log n)^2/sqrt(log n)` exponent (rational interpolation); the paper's sharper tensor-contraction bound (App. D) is NOT in the Lean theorem. Solution tree static-clean; compile receipt still owed. Shepherds: Impagliazzo/Paturi/Williams, no verdict yet. Repo QA history: 3 withdrawals Oct 7 (sign error).

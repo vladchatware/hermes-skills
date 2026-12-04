@@ -649,7 +649,7 @@ All three codebases now use the same LuxAlgo SMC 3-candle method with directiona
 |----------|----------|----------|
 | Rust (5m-catchup live) | `detect_fvgs()` | `src/structure.rs` |
 | Python (CPVC backtest) | `find_fvgs()` | `cpvc/backtest.py` |
-| Python (session analysis) | `detect_fvgs()` | `scripts/btc-session-data.py` |
+| Python (session analysis) | `detect_fvgs()` | the session-data tooling |
 | PWA chart (TypeScript) | `FVGPrimitive.ts` | `src/renderers/` |
 
 No threshold filter — redundant on BTC. Directional confirmation prevents false gaps where the middle candle closes against the gap direction.
@@ -717,7 +717,7 @@ All patterns live in `src/bin/cpvc_worker.rs::all_patterns()`. No match arms —
 
 **⚠️ `--fee-pct` default-zero trap (Jun 22):** The Rust `cpvc-worker` defaults to `--fee-pct 0.0` (zero transaction costs). Every run without `--fee-pct` produces inflated fantasy Sharpe values. Tight SL/TP strategies are hit hardest — `cx_wr0_05_sl0.10tp0.13` dropped from S45.22 (0% fee) to S12.74 (0.0431% fee), a 72% reduction. **Always pass `--fee-pct 0.0431` for realistic results when using the Rust worker.** The Rust worker now also includes slippage (0.01% entry, 0.02% SL, 0.005% TP) and differentiated fees (taker entry/SL, maker TP) — see `references/rust-worker-fee-model.md`.
 
-**Dispatch routing (Jun 22 update):** The executor's `check_pattern()` in `pattern_core.rs` now routes ALL wick ratios, not just `wr0_05` and default. See `references/executor/session-filter-dispatch.md` in the `hyperliquid-development` skill for the full routing table.
+**Dispatch routing (Jun 22 update):** The executor's `check_pattern()` in `pattern_core.rs` now routes ALL wick ratios, not just `wr0_05` and default. See the session-filter dispatch routing notes in the `hyperliquid-development` skill for the full routing table.
 
 Examples with fees:
 ```bash
@@ -1535,7 +1535,7 @@ See `references/ema-baseline-nautilus-validation.md` for the minimal 18-configur
 
 ## Gap Trading Context (absorbed from off-killzone-trading)
 
-The standalone `off-killzone-trading` skill has been consolidated into this umbrella. Its full reference files are preserved under `references/absorbed/off-killzone-trading/`.
+The standalone `off-killzone-trading` skill has been consolidated into this umbrella. Its full reference files are preserved under the absorbed `off-killzone-trading` reference set.
 
 The off-killzone gap strategy was historically validated using CPVC methodology across G1-G5 gaps. Key finding: **no backtest-able edge on simple time-window signals** — 90-variant sweep across 648K candles showed Sharpe -0.30 to -2.94 for all unfiltered variants. Edge, if it exists, comes from execution dynamics (microstructure drift, fill timing), not candle-level patterns.
 
@@ -1553,7 +1553,7 @@ The off-killzone gap strategy was historically validated using CPVC methodology 
 
 ### Reference files
 
-See `references/absorbed/off-killzone-trading/` for:
+The absorbed off-killzone-trading reference set covers:
 - `gap-character-taxonomy.md` — Detailed G1-G5 character, edges, and historical track record
 - `catalyst-filter.md` — Economic catalyst proximity filter
 - `okz-cpvc-sweep-results.md` — Off-killzone CPVC sweep results (90 variants, 648K candles)
@@ -1564,7 +1564,7 @@ See `references/absorbed/off-killzone-trading/` for:
 - `5m-catchup-*.md` — 5m catchup infrastructure references
 - `cpvc-validation.md` — CPVC validation methodology (duplicate reference; see main skill body)
 - `nautilus-backtest-realism.md` — Nautilus realism configuration (duplicate; see nautilus-trader umbrella)
-- `scripts/backfill_klines.py`, `scripts/gen_okz_v2.py` — Historical gap scripts
+- Historical gap backfill scripts (`backfill_klines.py`, `gen_okz_v2.py`)
 
 ## Quant System Audit (absorbed from quant-system-audit)
 
@@ -1637,7 +1637,7 @@ If the goal is not overfitting/Sharpe but **system stability**, audit the machin
 - `references/fee-aware-wick-sweep.md` — fee-aware climax wick pattern sweep (Jun 22, 2026): 72% Sharpe reduction on tight SL/TP, optimal variants shift to wider stops
 - `references/realism-stack-validation.md` — climax_RDN_sl30 realism-stack result
 - `references/rust-worker-fee-model.md` — Rust worker differentiated fee model (slippage, maker/TP rebate, OHLC conflict resolution)
-- `scripts/import-kaggle.py` — import Kaggle CSVs into klines.db
+- `scripts/import-kaggle-json.py` — import Kaggle CSVs into klines.db
 - `~/.hermes/5m-catchup/cpvc/scripts/import-kaggle-json.py` — import Kaggle columnar JSON (jesusgraterol dataset) into klines.db
 - `scripts/regime-analysis.py` — regime-aware CPVC analysis
 - `scripts/build-klines.py` — live klines builder from HL data collector trade files (runs every 5m via cron)

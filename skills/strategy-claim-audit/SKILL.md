@@ -68,7 +68,7 @@ Never report a single aggregate number. The verdict usually lives in one cell:
    vol* is a real edge source (Polymarket binaries); sub-tick dislocations are untradeable.
 3. **Clock.** Hard/dated convergence → hold to terminal, no forecast needed. Soft decay →
    measure k and hold ~1.81 half-lives (`calibrated-signal-research`,
-   `references/settlement-clock-and-horizon.md`). No convergence at all → it is a carry or
+   the settlement-clock and horizon analysis). No convergence at all → it is a carry or
    directional position, stop calling it a spread.
 4. **Obligation.** Who is *forced* to trade, and are you the one being paid to take it? A
    "settlement timestamp" only creates a clock if some participant must act on it (funding
