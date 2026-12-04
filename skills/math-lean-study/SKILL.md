@@ -5,7 +5,7 @@ description: Study/verify openai/math repo preprints and Lean proofs.
 
 # Studying openai/math preprints + Lean proofs
 
-Repo: `~/Projects/math` (clone of github.com/openai/math, 3.6G, depth-1; resync with `git clone --depth 1` — full/blobless clones 400/timeout on this connection).
+Repo: a local clone of github.com/openai/math (~3.6 GB; refresh with a fresh shallow download — full/blobless clones 400/timeout on this connection).
 
 ## Layout
 - `preprints/<Slug-Date>/paper.pdf` + `build/*.tex` (grep the **tex**, not the PDF).
@@ -31,7 +31,7 @@ box or a beefy VM, not here. elan/lake installed then fully removed (`~/.elan` d
 `.lake/packages` + `.lake/build` deleted); re-install costs ~5 min if ever needed.
 
 The historical recipe (kept for a capable machine):
-1. `curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y` (installs pinned toolchain from `lean/lean-toolchain`).
+1. Install the elan toolchain manager from lean-lang.org using its official one-liner, pinned to the version in `lean/lean-toolchain`.
 2. `cd ~/Projects/math/lean && ~/.elan/bin/lake exe cache get` — mandatory; never build mathlib locally (~10GB+).
 3. Build ONE module only: `lake build OAI.Computability.VPVNP.ClassSeparation` (never bare `lake build`).
 4. Verdict: `lake env comparator ComparatorChallenges/<Area>.json` — exit 0 = theorems proved within permitted axioms.
@@ -42,7 +42,7 @@ The historical recipe (kept for a capable machine):
 - HN/community misreads to preempt: subexp ≠ poly (no P=NP); reductions blow up n so NP-hardness stands; SETH-based conditional lower bounds dying ≠ faster algorithms exist.
 
 ## Pinned references (snapshot @ clone SHA 7ef5c0cc, 2026-10-28)
-- `references/eth-paper-2026-10-25.pdf` — the ETH paper exactly as studied (repo PDFs can change/withdraw; trust this copy).
+- The studied ETH preprint (Oct 25 2026) — keep your own copy; the upstream repo PDF can change or be withdrawn.
 - The reference audit pack: `challenge-SubexponentialSAT` (Lean + JSON) and `solution-Main.lean` + `solution-SubexpMainTheorem.lean` — the full audit pattern as a worked example: sorry'd challenge → comparator spec (permitted axioms) → sorry-free solution assembly.
 
 ## Findings log
