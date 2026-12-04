@@ -534,7 +534,7 @@ Each of these creates an unvalidated gap that will surface as poorer live perfor
 - DB state (candle counts, date range, latest prices)
 - Latest MACRO line from the live engine
 
-Output is injected as context into the `btc-evolver` cron job.
+Output lands in the `btc-evolver` cron job's input bundle.
 
 ## Usage
 

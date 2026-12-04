@@ -40,7 +40,7 @@ hermes cron create --name hl-klines-builder \
 
 The hl-data-collector Rust binary runs as a launchd daemon:
 - PID: 58010
-- Plist: ~/Library/LaunchAgents/ai.hermes.hl-data-collector.plist
+- Agent plist: user LaunchAgents dir, label `ai.hermes.hl-data-collector`
 - Source: ~/hermes/5m-catchup/src/bin/hl-data-collector.rs
 - Collects: L2 order book (20 levels) @ 5s, individual trades via HL WebSocket
 - Storage: ~1GB/month, JSONL format, daily rotation

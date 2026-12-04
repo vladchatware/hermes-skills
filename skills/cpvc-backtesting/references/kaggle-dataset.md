@@ -21,7 +21,7 @@ Timestamps: `"2018-01-01 00:00:00.000000"` UTC. Some 1d CSV rows have " UTC" suf
 
 ## Download flow
 
-1. Requirements: Kaggle API token (KGAT_ prefix), `pip install mcp`
+1. Requirements: Kaggle API token (KGAT_ prefix), the MCP python package (see the mcp project's install docs)
 2. Config: Add `mcp_servers.kaggle` with `url` + `Authorization: Bearer` header to `config.yaml`
 3. Restart gateway: `hermes gateway restart`
 4. Use MCP tool `download_dataset` to get signed GCS URL (3-day expiry)

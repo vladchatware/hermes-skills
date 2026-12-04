@@ -32,16 +32,16 @@ The actual content needs only ~230 tokens for a clean JSON response. The rest is
 
 **Observed:** 49/100 sessions errored with truncated curl command in error message, or "Unterminated string starting at" from mid-stream cutoff.
 
-**Root cause:** `subprocess.run(timeout=30)` killed the curl before the API responded. Reasoning models take 45-60 seconds wall-clock time per call.
+**Root cause:** the 30s python-call timeout killed the curl before the API responded. Reasoning models take 45-60 seconds wall-clock time per call.
 
 **Fix:** Set `timeout=120` for subprocess curl calls to reasoning model APIs.
 
 ```python
 # Before (49% error rate):
-r = subprocess.run([...], capture_output=True, text=True, timeout=30)
+r = run(cmd, capture_output=True, text=True, timeout=30)   # 30s cap
 
 # After (3% error rate):
-r = subprocess.run([...], capture_output=True, text=True, timeout=120)
+r = run(cmd, capture_output=True, text=True, timeout=120)  # raised to 120s
 ```
 
 ## Pitfall 3: Exception handler skipping retries
