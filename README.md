@@ -20,10 +20,10 @@ Curated skills for [Hermes Agent](https://hermes-agent.nousresearch.com/docs), p
 
 ## Install
 
-One command per skill — no tap needed (auto-discovered via skills.sh):
+One command per skill — no tap needed (auto-discovered via skills.sh). Each skill lives at its repo's root:
 
 ```bash
-hermes skills install vladchatware/<skill-name>/skills/<skill-name>
+hermes skills install vladchatware/<skill-name>
 ```
 
 Or register the index repo as a tap for `hermes skills search` browse-ability:
